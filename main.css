@@ -13,7 +13,7 @@ body {
     line-height: 1.5em;
     padding: 0;
     margin: 50px 20px;
-    animation: fadein 1s ease both;
+    animation: none;
 }
 
 @keyframes fadein {
@@ -31,6 +31,12 @@ h1, h2 {
     margin: 0 0 10px 0;
 }
 
+h1::after {
+    content: "_";
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
 .sec {
     color: #b5b5b5;
 }
@@ -40,6 +46,7 @@ p {
     line-height: 1.5em;
     padding: 0 0 10px 0;
     margin: 0;
+    text-wrap: pretty;
 }
 
 a, a:visited {
@@ -72,7 +79,13 @@ li {
 
 .grid {
     padding: 0 0 30px 0;
+    animation: fadein 0.6s ease both;
 }
+
+.grid:nth-child(2) { animation-delay: 0.1s; }
+.grid:nth-child(3) { animation-delay: 0.2s; }
+.grid:nth-child(4) { animation-delay: 0.3s; }
+.grid:nth-child(5) { animation-delay: 0.4s; }
 
 .grid > * {
     min-width: 0;
@@ -80,22 +93,6 @@ li {
 
 .grid.first {
     padding: 0 0 50px 0;
-}
-
-.cv {
-    display: grid;
-    grid-template-columns: 35% 30% auto;
-    gap: 10px;
-}
-
-.contact {
-    display: block;
-    text-align: center;
-    border: 1px solid #606060;
-    padding: 15px 20px;
-    margin-bottom: 50px;
-    width: 120px;
-    transition: border-color 0.2s ease;
 }
 
 .contact {
@@ -113,7 +110,36 @@ li {
     border: 1px solid #999;   /* hele border-en, så bunnkanten ikke faller bort */
 }
 
+.cv li {
+    display: grid;
+    grid-template-columns: 35% 30% 1fr;
+    column-gap: 10px;
+}
+
+.cv span {
+    min-width: 0;
+    overflow-wrap: anywhere;   /* så «SandeFredin» ikke flyter inn i neste kolonne */
+}
+
+.cv span:nth-child(2) {
+    white-space: nowrap;       /* hindrer «2025— / d.d.» */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
 /*** MQ ***/
+
+@media only screen and (max-width: 479px) {
+    .cv li {
+        grid-template-columns: 1fr auto;
+    }
+    .cv span:nth-child(3) {
+        grid-column: 1 / -1;
+        color: #b5b5b5;
+    }
+}
 
 @media only screen and (min-width: 800px) {
 
@@ -126,9 +152,7 @@ li {
         gap: 10px;
         padding: 0 0 50px 0;
     }
-    .cv {
-        display: grid;
-        grid-template-columns: 30% 30% auto;
-        gap: 10px;
+    .cv li {
+        grid-template-columns: 30% 30% 1fr;
     }
 }
